@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VORTEX / LOGISTICS — Chuỗi Cung Ứng Toàn Cầu</title>
+  <meta name="description" content="VORTEX LOGISTICS — Hạ tầng vận tải đa phương thức, đường biển, hàng không và chuỗi cung ứng chính xác." />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect width='36' height='36' rx='4' fill='%2309090B'/%3E%3Cpolygon points='10,4 26,4 32,10 32,26 26,32 10,32 4,26 4,10' stroke='%23F5F5F3' stroke-width='1.8'/%3E%3Cpath d='M10 12L18 25L26 12' stroke='%23F5F5F3' stroke-width='2.2'/%3E%3Cpath d='M13.5 12L18 19L22.5 12' stroke='%23FF5A1F' stroke-width='2'/%3E%3Ccircle cx='18' cy='8' r='1.6' fill='%23FF5A1F'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts (Vietnamese supported) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+  <!-- Scene 0: Preloader -->
+  <div class="preloader" id="preloader" aria-live="polite" aria-label="Đang khởi tạo hệ thống VORTEX">
+    <div class="preloader__inner">
+      <div class="preloader__top">
+        <span class="brand-lockup brand-lockup--compact">
+          <svg class="vortex-emblem" width="20" height="20" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <polygon points="9,3 27,3 33,9 33,27 27,33 9,33 3,27 3,9" stroke="currentColor" stroke-width="1.8" />
+            <path d="M9.5 11.5L18 25.5L26.5 11.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" />
+            <path d="M13.5 11.5L18 19L22.5 11.5" stroke="#FF5A1F" stroke-width="2" stroke-linecap="square" />
+            <circle cx="18" cy="7.5" r="1.5" fill="#FF5A1F" />
+          </svg>
+          <span class="micro-mono">VORTEX</span>
+        </span>
+      </div>
+
+      <div class="preloader__center">
+        <div class="preloader__counter-wrap">
+          <span class="preloader__counter" id="preloaderCounter">00</span>
+          <span class="preloader__percent">%</span>
+        </div>
+        <div class="preloader__bar-track">
+          <div class="preloader__bar-fill" id="preloaderBar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scene 0: Minimal Top Bar (Video style: V E Y L / NACRE.) -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__container">
+      <a href="#hero" class="navbar__logo" data-scroll-to="#hero" aria-label="VORTEX LOGISTICS Trang chủ">
+        <svg class="vortex-emblem vortex-emblem--nav" width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <polygon points="9,3 27,3 33,9 33,27 27,33 9,33 3,27 3,9" stroke="currentColor" stroke-width="1.75" />
+          <path d="M9.5 11.5L18 25.5L26.5 11.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" />
+          <path d="M13.5 11.5L18 19L22.5 11.5" stroke="#FF5A1F" stroke-width="2" stroke-linecap="square" />
+          <circle cx="18" cy="7.5" r="1.5" fill="#FF5A1F" />
+        </svg>
+        <span class="logo-text-group">
+          <span class="logo-spaced">VORTEX</span>
+          <span class="logo-slash">/</span>
+          <span class="logo-sub">LOGISTICS.</span>
+        </span>
+      </a>
+
+      <nav class="navbar__links" aria-label="Điều hướng chính">
+        <a href="#services" class="nav-link" data-scroll-to="#services">Dịch vụ</a>
+        <a href="#journey" class="nav-link" data-scroll-to="#journey">Hành trình</a>
+        <a href="#trackingBar" class="nav-link" data-scroll-to="#trackingBar">Tra cứu</a>
+        <a href="#quote" class="nav-link" data-scroll-to="#quote">Báo giá</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <span class="live-ops-inline" title="Hệ thống điều phối hoạt động bình thường">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>LIVE OPS</span>
+        </span>
+        <a href="#quote" class="nav-cta" data-scroll-to="#quote">Gửi yêu cầu ↗</a>
+        <button
+          class="navbar__hamburger"
+          id="mobileMenuToggle"
+          type="button"
+          aria-label="Mở menu điều hướng"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__inner">
+      <div class="mobile-drawer__meta">
+        <span class="brand-lockup brand-lockup--compact">
+          <svg class="vortex-emblem" width="20" height="20" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <polygon points="9,3 27,3 33,9 33,27 27,33 9,33 3,27 3,9" stroke="currentColor" stroke-width="1.8" />
+            <path d="M9.5 11.5L18 25.5L26.5 11.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" />
+            <path d="M13.5 11.5L18 19L22.5 11.5" stroke="#FF5A1F" stroke-width="2" stroke-linecap="square" />
+            <circle cx="18" cy="7.5" r="1.5" fill="#FF5A1F" />
+          </svg>
+          <span class="micro-mono">V O R T E X &nbsp;/&nbsp; MENU</span>
+        </span>
+        <span class="live-ops-inline">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>LIVE OPS</span>
+        </span>
+      </div>
+      <nav class="mobile-drawer__links" aria-label="Menu di động">
+        <a href="#services" class="mobile-nav-link" data-scroll-to="#services"><span>01</span> Dịch vụ cốt lõi</a>
+        <a href="#journey" class="mobile-nav-link" data-scroll-to="#journey"><span>02</span> Hành trình vận đơn</a>
+        <a href="#trackingBar" class="mobile-nav-link" data-scroll-to="#trackingBar"><span>03</span> Tra cứu lộ trình</a>
+        <a href="#fleet" class="mobile-nav-link" data-scroll-to="#fleet"><span>04</span> Hạ tầng &amp; Đội tàu</a>
+        <a href="#quote" class="mobile-nav-link" data-scroll-to="#quote"><span>05</span> Ước tính cước &amp; E-Waybill</a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <a href="#quote" class="hairline-btn hairline-btn--light" data-scroll-to="#quote">Gửi yêu cầu báo giá ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="smoothWrapper">
+    <!-- Scene 1: Obsidian Sculptural Hero (Video 00:00–00:06 aesthetic) -->
+    <section class="hero" id="hero" data-theme="dark">
+      <div class="hero__webgl-stage" id="heroWebglStage">
+        <canvas id="networkCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+        <div class="hero__hub-labels" id="heroHubLabels" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero__content container">
+        <div class="hero__flank-row">
+          <div class="hero__flank-left">
+            <h1 class="hero__title" id="heroTitle">
+              <span class="line-mask"><span class="line-inner">Kết nối chuỗi cung ứng.</span></span>
+              <span class="line-mask"><span class="line-inner hero__title-sub">Không độ trễ.</span></span>
+            </h1>
+            <p class="hero__subtitle" id="heroSubtitle">
+              Vận tải đa phương thức, kiểm soát vệ tinh thời gian thực và thông quan số xuyên lục địa.
+            </p>
+          </div>
+        </div>
+
+        <!-- Minimalist Hairline Tracking Bar (Bottom) -->
+        <div class="hero__footer-row">
+          <div class="tracking-bar" id="trackingBar">
+            <form class="tracking-bar__form" id="trackingForm" autocomplete="off">
+              <label class="tracking-bar__label" for="trackingInput">TRA CỨU VẬN ĐƠN</label>
+              <input
+                type="text"
+                id="trackingInput"
+                class="tracking-bar__input"
+                placeholder="Nhập mã (VD: VTX-884920)"
+                aria-label="Nhập mã vận đơn để tra cứu"
+              />
+              <button type="submit" class="tracking-bar__submit" id="trackingSubmitBtn">
+                <span>Tra cứu</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </form>
+            <div class="tracking-bar__samples">
+              <span class="micro-mono">MÃ MẪU:</span>
+              <button type="button" class="sample-chip" data-sample-id="VTX-884920">VTX-884920</button>
+              <button type="button" class="sample-chip" data-sample-id="VTX-202699">VTX-202699</button>
+              <button type="button" class="sample-chip" data-sample-id="VTX-104582">VTX-104582</button>
+            </div>
+          </div>
+
+          <a href="#manifesto" class="hero__scroll-cue" data-scroll-to="#manifesto">
+            <span class="micro-mono">CUỘN XUỐNG</span>
+            <span class="micro-mono" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Light Porcelain Gallery Zone (Scene 2 + Scene 3 — Video 00:07–00:25 aesthetic) -->
+    <div class="theme-zone-light" id="lightZone" data-theme="light">
+      <!-- Scene 2: Liquid Metallic Morph + Quiet Editorial Manifesto + KPIs + Specimen Ledger -->
+      <section class="manifesto" id="manifesto">
+        <!-- Liquid Chrome Typographic Canvas -->
+        <div class="liquid-banner">
+          <canvas id="liquidWordmarkCanvas" class="liquid-banner__canvas" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="container">
+          <div class="manifesto__layout">
+            <p class="manifesto__text" id="manifestoText">
+              Logistics không đơn thuần là dịch chuyển container từ cảng A đến cảng B. VORTEX vận hành như một hệ trục đồng bộ giữa tàu biển, kho bãi tự động và hải quan điện tử — nơi mọi điểm chạm đều minh bạch theo thời gian thực để chuỗi cung ứng không bao giờ đứt gãy.
+            </p>
+          </div>
+
+          <!-- 4-Column Quiet Hairline KPIs -->
+          <div class="kpi-grid" id="kpiGrid">
+            <div class="kpi-card">
+              <div class="kpi-card__value">
+                <span class="kpi-number" data-target="140" data-decimals="0" data-suffix="+">0+</span>
+              </div>
+              <span class="kpi-card__title">Cảng kết nối</span>
+              <p class="kpi-card__label">Cảng nước sâu kết nối trực tiếp trên 5 châu lục</p>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card__value">
+                <span class="kpi-number" data-target="99.4" data-decimals="1" data-suffix="%">0%</span>
+              </div>
+              <span class="kpi-card__title">Tỷ lệ đúng hẹn</span>
+              <p class="kpi-card__label">Cam kết SLA đúng lịch trình giao nhận</p>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card__value">
+                <span class="kpi-number" data-static="24/7">24/7</span>
+              </div>
+              <span class="kpi-card__title">Giám sát IoT</span>
+              <p class="kpi-card__label">Theo dõi nhiệt độ, niêm phong &amp; vị trí vệ tinh</p>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card__value">
+                <span class="kpi-number" data-target="48" data-decimals="0" data-suffix="H">0H</span>
+              </div>
+              <span class="kpi-card__title">Thông quan ưu tiên</span>
+              <p class="kpi-card__label">Xử lý chứng từ &amp; khai báo EDI điện tử</p>
+            </div>
+          </div>
+
+          <!-- Corridor Ledger + Real Vessel Video -->
+          <div class="ledger-split">
+            <div class="ledger-table-wrap">
+              <div class="ledger-header">
+                <span class="micro-mono">TUYẾN VẬN TẢI QUỐC TẾ</span>
+              </div>
+              <div class="ledger-table" id="corridorLedger">
+                <div class="ledger-row is-active" data-corridor="SGN-RTM">
+                  <span class="micro-mono">VTX-01</span>
+                  <span>Cát Lái (SGN) → Rotterdam (RTM)</span>
+                  <span class="micro-mono">OCEAN 40HC</span>
+                  <span class="micro-mono">24–28D</span>
+                </div>
+                <div class="ledger-row" data-corridor="SGN-LAX">
+                  <span class="micro-mono">VTX-02</span>
+                  <span>Tân Sơn Nhất (SGN) → Los Angeles (LAX)</span>
+                  <span class="micro-mono">AIR NFO</span>
+                  <span class="micro-mono">1–2D</span>
+                </div>
+                <div class="ledger-row" data-corridor="HPH-SIN">
+                  <span class="micro-mono">VTX-03</span>
+                  <span>Hải Phòng (HPH) → Singapore (SIN)</span>
+                  <span class="micro-mono">MULTIMODAL</span>
+                  <span class="micro-mono">3–4D</span>
+                </div>
+                <div class="ledger-row" data-corridor="SGN-NRT">
+                  <span class="micro-mono">VTX-04</span>
+                  <span>TP.HCM (SGN) → Narita (NRT)</span>
+                  <span class="micro-mono">PHARMA GDP</span>
+                  <span class="micro-mono">24H</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="corridor-media-box" id="corridorMediaBox">
+              <div class="corridor-video-frame">
+                <video
+                  id="corridorVideo"
+                  class="corridor-video"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                  poster="https://images.unsplash.com/photo-1745147878224-2633491d3c07?auto=format&fit=crop&w=1400&q=80"
+                >
+                  <source src="https://assets.mixkit.co/videos/35347/35347-720.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="corridor-media-caption">
+                <span class="micro-mono" id="ledgerActiveCode">VTX-01 // SGN → RTM</span>
+                <span class="micro-mono" id="ledgerActiveMeta">AIS LIVE • -18.4°C REEFER</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 3: Editorial Gallery Split Showcase -->
+      <section class="services" id="services">
+        <div class="container">
+          <div class="services__stage" id="servicesStage">
+            <!-- Left Column: Clean Frameless Editorial Photography (Desktop) -->
+            <div class="services__visual" id="servicesVisual">
+              <div class="services__frame" id="servicesFrame">
+                <figure class="service-media is-active" data-media-index="0">
+                  <img
+                    src="https://images.unsplash.com/photo-1745147878224-2633491d3c07?auto=format&fit=crop&w=1800&q=92"
+                    alt="Vận tải Đường biển VORTEX"
+                  />
+                </figure>
+                <figure class="service-media" data-media-index="1">
+                  <img
+                    src="https://images.unsplash.com/photo-1773212938213-cef406a2dec0?auto=format&fit=crop&w=1800&q=92"
+                    alt="Vận tải Hàng không VORTEX"
+                  />
+                </figure>
+                <figure class="service-media" data-media-index="2">
+                  <img
+                    src="https://images.unsplash.com/photo-1473445730015-841f29a9490b?auto=format&fit=crop&w=1800&q=92"
+                    alt="Vận tải Đa phương thức VORTEX"
+                  />
+                </figure>
+                <figure class="service-media" data-media-index="3">
+                  <img
+                    src="https://images.unsplash.com/photo-1644079446600-219068676743?auto=format&fit=crop&w=1800&q=92"
+                    alt="Kho bãi Thông minh VORTEX"
+                  />
+                </figure>
+              </div>
+              <div class="services__progress-track" aria-hidden="true">
+                <div class="services__progress-fill" id="servicesProgressFill"></div>
+              </div>
+            </div>
+
+            <!-- Right Column: Gallery Whitespace + Specimen Thumbnails + Quiet Spec Copy -->
+            <div class="services__content-col">
+              <div class="services__thumbs" aria-hidden="true">
+                <button type="button" class="service-thumb is-active" data-thumb-index="0">01</button>
+                <button type="button" class="service-thumb" data-thumb-index="1">02</button>
+                <button type="button" class="service-thumb" data-thumb-index="2">03</button>
+                <button type="button" class="service-thumb" data-thumb-index="3">04</button>
+              </div>
+
+              <div class="services__list" id="servicesList">
+                <article class="service-item is-active" data-service-index="0">
+                  <h2 class="service-item__title">Vận tải Đường biển</h2>
+                  <p class="service-item__desc">
+                    Tuyến định tuyến FCL/LCL kết nối 140+ cảng toàn cầu, tích hợp cảm biến nhiệt độ container lạnh (Reefer) theo thời gian thực.
+                  </p>
+                  <div class="service-item__specs">
+                    <span>FCL / LCL</span>
+                    <span>•</span>
+                    <span>REEFER -30°C</span>
+                    <span>•</span>
+                    <span>WEEKLY FIXED SAILING</span>
+                  </div>
+                  <div class="service-item__mobile-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1745147878224-2633491d3c07?auto=format&fit=crop&w=1600&q=90"
+                      alt="Vận tải Đường biển"
+                      loading="lazy"
+                    />
+                  </div>
+                </article>
+
+                <article class="service-item" data-service-index="1">
+                  <h2 class="service-item__title">Vận tải Hàng không</h2>
+                  <p class="service-item__desc">
+                    Chuyển phát ưu tiên Next-Flight-Out và thuê nguyên chuyến cho linh kiện công nghệ cao và dược phẩm chuẩn GDP.
+                  </p>
+                  <div class="service-item__specs">
+                    <span>NEXT-FLIGHT-OUT</span>
+                    <span>•</span>
+                    <span>PHARMA GDP</span>
+                    <span>•</span>
+                    <span>24H AIRPORT-TO-DOOR</span>
+                  </div>
+                  <div class="service-item__mobile-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1773212938213-cef406a2dec0?auto=format&fit=crop&w=1600&q=90"
+                      alt="Vận tải Hàng không"
+                      loading="lazy"
+                    />
+                  </div>
+                </article>
+
+                <article class="service-item" data-service-index="2">
+                  <h2 class="service-item__title">Đa phương thức &amp; Đường bộ xuyên biên giới</h2>
+                  <p class="service-item__desc">
+                    Phối hợp Sea-Air và đội xe đầu kéo GPS xuyên biên giới ASEAN, tối ưu 35% chi phí mà vẫn giữ đúng tiến độ sản xuất.
+                  </p>
+                  <div class="service-item__specs">
+                    <span>SEA-AIR HYBRID</span>
+                    <span>•</span>
+                    <span>GPS E-SEAL</span>
+                    <span>•</span>
+                    <span>ASEAN CORRIDOR</span>
+                  </div>
+                  <div class="service-item__mobile-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1473445730015-841f29a9490b?auto=format&fit=crop&w=1600&q=90"
+                      alt="Vận tải Đa phương thức"
+                      loading="lazy"
+                    />
+                  </div>
+                </article>
+
+                <article class="service-item" data-service-index="3">
+                  <h2 class="service-item__title">Kho bãi tự động hóa &amp; Hải quan số</h2>
+                  <p class="service-item__desc">
+                    Kho ngoại quan AS/RS kết nối trực tiếp WMS/ERP và cổng khai báo hải quan điện tử VNACCS dưới 48 giờ.
+                  </p>
+                  <div class="service-item__specs">
+                    <span>AS/RS ROBOTICS</span>
+                    <span>•</span>
+                    <span>EDI E-CUSTOMS</span>
+                    <span>•</span>
+                    <span>API / ERP SYNC</span>
+                  </div>
+                  <div class="service-item__mobile-media">
+                    <img
+                      src="https://images.unsplash.com/photo-1644079446600-219068676743?auto=format&fit=crop&w=1600&q=90"
+                      alt="Kho bãi thông minh"
+                      loading="lazy"
+                    />
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Scene 4: Real Port Operations & 5-Station SVG Journey -->
+    <section class="journey" id="journey" data-theme="dark">
+      <div class="container">
+        <div class="journey__intro">
+          <h2 class="section-heading">Từ cửa kho đến cảng đích,<br />mọi công đoạn vận hành trực tuyến.</h2>
+          <p class="journey__sub">Hình ảnh vận hành thực tế tại cầu cảng container quốc tế, bãi hạ tầng và kho bãi, đồng bộ 5 trạm kiểm soát hành trình.</p>
+        </div>
+
+        <!-- Real Port & Container Operations Feed + Customs X-Ray Filter Toggle -->
+        <div class="terminal-real-stage" id="container3dStage">
+          <div class="terminal-real-viewport" id="terminalViewport">
+            <video
+              id="specimenVideo"
+              class="terminal-real-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              poster="https://images.unsplash.com/photo-1745147878224-2633491d3c07?auto=format&fit=crop&w=1800&q=92"
+            >
+              <source src="https://assets.mixkit.co/videos/30090/30090-720.mp4" type="video/mp4" />
+            </video>
+            <div class="xray-scanline" aria-hidden="true"></div>
+            <div class="terminal-real-hud">
+              <div class="terminal-real-hud__top">
+                <span class="micro-mono" id="terminalFeedCode">Cầu cảng container quốc tế</span>
+                <button type="button" class="xray-toggle-btn" id="xrayToggleBtn">CHẾ ĐỘ: TRỰC TIẾP</button>
+              </div>
+              <div class="terminal-real-hud__layers" id="containerLayerLegend">
+                <button type="button" class="layer-chip is-active" data-layer="0">Cầu cảng container</button>
+                <button type="button" class="layer-chip" data-layer="1">Bãi container tự động</button>
+                <button type="button" class="layer-chip" data-layer="2">Cẩu giàn bốc xếp</button>
+                <button type="button" class="layer-chip" data-layer="3">Xe đầu kéo &amp; Kho bãi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Station SVG Path Drawing -->
+        <div class="journey__timeline" id="journeyTimeline">
+          <svg class="journey__svg" id="journeySvg" aria-hidden="true">
+            <path id="journeyPathBg" class="journey__path-bg" fill="none" />
+            <path id="journeyPathDraw" class="journey__path-draw" fill="none" />
+          </svg>
+
+          <div class="journey__stations">
+            <div class="journey-step journey-step--left" data-step="0">
+              <div class="journey-step__node-col">
+                <div class="journey-node"><span class="journey-node__core"></span></div>
+              </div>
+              <div class="journey-card">
+                <h3 class="journey-card__title">Tiếp nhận &amp; Đóng gói tại kho</h3>
+                <p class="journey-card__desc">Kiểm đếm RFID, cân đo laser và niêm phong điện tử E-Lock chuẩn quốc tế ISPM-15.</p>
+              </div>
+            </div>
+
+            <div class="journey-step journey-step--right" data-step="1">
+              <div class="journey-step__node-col">
+                <div class="journey-node"><span class="journey-node__core"></span></div>
+              </div>
+              <div class="journey-card">
+                <h3 class="journey-card__title">Khai báo Hải quan điện tử</h3>
+                <p class="journey-card__desc">Truyền tờ khai tự động qua cổng EDI / VNACCS trước khi tàu cập bến, xử lý luồng xanh dưới 48h.</p>
+              </div>
+            </div>
+
+            <div class="journey-step journey-step--left" data-step="2">
+              <div class="journey-step__node-col">
+                <div class="journey-node"><span class="journey-node__core"></span></div>
+              </div>
+              <div class="journey-card">
+                <h3 class="journey-card__title">Xếp dỡ Container &amp; Khởi hành</h3>
+                <p class="journey-card__desc">Điều phối cầu bờ STS đúng sơ đồ Bay-Row-Tier và xác nhận lệnh xuất bến chính thức.</p>
+              </div>
+            </div>
+
+            <div class="journey-step journey-step--right" data-step="3">
+              <div class="journey-step__node-col">
+                <div class="journey-node"><span class="journey-node__core"></span></div>
+              </div>
+              <div class="journey-card">
+                <h3 class="journey-card__title">Theo dõi vệ tinh thời gian thực</h3>
+                <p class="journey-card__desc">Đồng bộ tín hiệu AIS hàng hải và ADS-B hàng không liên tục, dự báo ETA theo thời tiết biển.</p>
+              </div>
+            </div>
+
+            <div class="journey-step journey-step--left" data-step="4">
+              <div class="journey-step__node-col">
+                <div class="journey-node"><span class="journey-node__core"></span></div>
+              </div>
+              <div class="journey-card">
+                <h3 class="journey-card__title">Giao hàng chặng cuối</h3>
+                <p class="journey-card__desc">Bàn giao tận kho khách hàng đúng khung giờ Time-Slot và ký nhận điện tử e-POD.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 5: Fleet & Infrastructure Bento Grid -->
+    <section class="fleet" id="fleet" data-theme="dark">
+      <div class="container">
+        <!-- 5 Clean Infrastructure Columns -->
+        <div class="editorial-columns">
+          <div class="editorial-col">
+            <h3 class="editorial-col__title">Đội tàu container</h3>
+            <p>Đội tàu container 24,000 TEU khai thác tuyến cố định hàng tuần qua 140+ cảng nước sâu.</p>
+          </div>
+          <div class="editorial-col">
+            <h3 class="editorial-col__title">Trung tâm điều phối</h3>
+            <p>Trung tâm điều phối 24/7 phân tích tắc nghẽn cảng và tái định tuyến tự động.</p>
+          </div>
+          <div class="editorial-col">
+            <h3 class="editorial-col__title">Chuỗi cung ứng lạnh</h3>
+            <p>Hệ thống kho lạnh chuẩn GDP &amp; HACCP duy trì dải nhiệt từ -30°C đến +15°C.</p>
+          </div>
+          <div class="editorial-col">
+            <h3 class="editorial-col__title">Vận tải nội địa</h3>
+            <p>Hơn 380 xe đầu kéo Euro-6 gắn định vị GPS và khóa niêm phong chống mở trái phép.</p>
+          </div>
+          <div class="editorial-col">
+            <h3 class="editorial-col__title">Hệ thống ERP</h3>
+            <p>Tích hợp dữ liệu trực tiếp với SAP, Oracle qua REST API và chuẩn EDI EDIFACT.</p>
+          </div>
+        </div>
+
+        <!-- Frameless Editorial Photo Bento Grid (Crisp full-resolution photography) -->
+        <div class="bento-grid">
+          <article class="bento-card bento-card--wide" data-parallax="16">
+            <div class="bento-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1494412685616-a5d310fbb07d?auto=format&fit=crop&w=1800&q=92"
+                alt="Đội tàu container VORTEX"
+                loading="lazy"
+              />
+            </div>
+            <div class="bento-card__meta">
+              <span class="bento-card__title">Đội tàu container</span>
+              <span class="micro-mono">24,000 TEU • WEEKLY SAILINGS</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--tall" data-parallax="-16">
+            <div class="bento-card__media">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/1/12/Diagnostic_monitors_in_the_control_room_of_Wendelstein_7-X.jpg"
+                alt="Trung tâm điều khiển VORTEX"
+                loading="lazy"
+              />
+            </div>
+            <div class="bento-card__meta">
+              <span class="bento-card__title">Trung tâm điều khiển</span>
+              <span class="micro-mono">24/7 OPS • 99.98% UPTIME</span>
+            </div>
+          </article>
+
+          <article class="bento-card" data-parallax="12">
+            <div class="bento-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1565742863375-85d007f0ad40?auto=format&fit=crop&w=1800&q=92"
+                alt="Kho lạnh đạt chuẩn VORTEX"
+                loading="lazy"
+              />
+            </div>
+            <div class="bento-card__meta">
+              <span class="bento-card__title">Kho lạnh đạt chuẩn</span>
+              <span class="micro-mono">-30°C • GDP / HACCP</span>
+            </div>
+          </article>
+
+          <article class="bento-card" data-parallax="-10">
+            <div class="bento-card__media">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/4/44/40_foot_container_double_semi_truck.jpeg"
+                alt="Xe đầu kéo GPS VORTEX"
+                loading="lazy"
+              />
+            </div>
+            <div class="bento-card__meta">
+              <span class="bento-card__title">Xe đầu kéo GPS</span>
+              <span class="micro-mono">380+ UNITS • EURO-6</span>
+            </div>
+          </article>
+
+          <article class="bento-card" data-parallax="14">
+            <div class="bento-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1800&q=92"
+                alt="Hệ thống ERP VORTEX"
+                loading="lazy"
+              />
+            </div>
+            <div class="bento-card__meta">
+              <span class="bento-card__title">Hệ thống ERP</span>
+              <span class="micro-mono">SAP / ORACLE • EDI v4</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 6: Rate Console & E-Waybill -->
+    <section class="quote" id="quote" data-theme="light">
+      <div class="container">
+        <div class="quote__grid">
+          <!-- Left: Minimal Swiss Rate Ledger -->
+          <div class="rate-panel">
+            <h2 class="quote__heading">Ước tính cước vận chuyển</h2>
+            <p class="quote__lead">Chọn phương thức, tuyến cảng và tải trọng để nhận dự toán tức thì.</p>
+
+            <div class="form-group">
+              <label class="form-label">PHƯƠNG THỨC</label>
+              <div class="mode-selector" role="radiogroup" aria-label="Chọn phương thức vận chuyển">
+                <button type="button" class="mode-btn is-selected" data-mode="sea" aria-checked="true">Đường biển</button>
+                <button type="button" class="mode-btn" data-mode="air" aria-checked="false">Hàng không</button>
+                <button type="button" class="mode-btn" data-mode="road" aria-checked="false">Đa phương thức</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="quoteRoute">TUYẾN VẬN TẢI</label>
+              <div class="select-wrap">
+                <select id="quoteRoute" class="form-select">
+                  <option value="SGN-SIN">TP.HCM (Cát Lái / SGN) → Singapore (SIN)</option>
+                  <option value="SGN-RTM">TP.HCM (Cát Lái / SGN) → Rotterdam (RTM)</option>
+                  <option value="HPH-LAX">Hải Phòng (HPH) → Los Angeles (LAX)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="quoteWeight">TRỌNG LƯỢNG (KG)</label>
+                <input type="number" id="quoteWeight" class="form-input" value="1250" min="10" max="100000" step="10" />
+                <input type="range" id="quoteWeightRange" class="form-range" min="50" max="25000" step="50" value="1250" aria-label="Trọng lượng kg" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="quoteVolume">THỂ TÍCH (CBM)</label>
+                <input type="number" id="quoteVolume" class="form-input" value="4.5" min="0.1" max="500" step="0.5" />
+                <input type="range" id="quoteVolumeRange" class="form-range" min="0.5" max="68" step="0.5" value="4.5" aria-label="Thể tích CBM" />
+              </div>
+            </div>
+
+            <div class="rate-result" aria-live="polite">
+              <div class="rate-result__primary">
+                <div>
+                  <span class="micro-mono">CHI PHÍ ƯỚC TÍNH</span>
+                  <div class="rate-metric__value" id="quoteTotalUsd">$0</div>
+                </div>
+                <div>
+                  <span class="micro-mono">THỜI GIAN DỰ KIẾN</span>
+                  <div class="rate-metric__value" id="quoteTransitTime">-- NGÀY</div>
+                </div>
+              </div>
+              <div class="rate-breakdown">
+                <div class="rate-breakdown__row">
+                  <span>Cước cơ bản</span>
+                  <span class="mono-val" id="quoteBaseCost">$0</span>
+                </div>
+                <div class="rate-breakdown__row">
+                  <span>Phụ phí nhiên liệu (BAF / FSC)</span>
+                  <span class="mono-val" id="quoteFuelCost">$0</span>
+                </div>
+                <div class="rate-breakdown__row">
+                  <span>Hải quan EDI &amp; chứng từ</span>
+                  <span class="mono-val" id="quoteHandlingCost">$0</span>
+                </div>
+                <div class="rate-breakdown__note" id="quoteChargeableNote"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: The Physical Brushed-Silver Pass (Exact Video 00:40–00:41 Silhouette) -->
+          <div class="ewaybill-panel">
+            <div class="ewaybill-stage">
+              <div class="ewaybill-card ewaybill-card--metallic" id="ewaybillCard">
+                <div class="metallic-sheen" aria-hidden="true"></div>
+
+                <div class="ewaybill-card__top">
+                  <div class="ewaybill-pass-brand">
+                    <span class="ewaybill-pass-logo">V O R T E X &nbsp;/&nbsp; PASS</span>
+                    <span class="ewaybill-pass-sub">E-WAYBILL AUTHORIZATION — <span id="ewaybillDraftId">VTX-26-084</span></span>
+                  </div>
+                  <svg class="vortex-emblem ewaybill-mark" width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <polygon points="9,3 27,3 33,9 33,27 27,33 9,33 3,27 3,9" stroke="#0F172A" stroke-width="1.75" />
+                    <path d="M9.5 11.5L18 25.5L26.5 11.5" stroke="#0F172A" stroke-width="2.2" stroke-linecap="square" />
+                    <path d="M13.5 11.5L18 19L22.5 11.5" stroke="#FF5A1F" stroke-width="2" stroke-linecap="square" />
+                    <circle cx="18" cy="7.5" r="1.5" fill="#FF5A1F" />
+                  </svg>
+                </div>
+
+                <div class="ewaybill-summary--metallic">
+                  <div>
+                    <span class="micro-mono">TUYẾN</span>
+                    <strong id="summaryRoute">SGN → SIN</strong>
+                  </div>
+                  <div>
+                    <span class="micro-mono">PHƯƠNG THỨC</span>
+                    <strong id="summaryMode">OCEAN FREIGHT</strong>
+                  </div>
+                  <div>
+                    <span class="micro-mono">TẢI TRỌNG</span>
+                    <strong id="summaryLoad">1,250 KG / 4.5 CBM</strong>
+                  </div>
+                  <div>
+                    <span class="micro-mono">ƯỚC TÍNH</span>
+                    <strong id="summaryPrice">$0 USD</strong>
+                  </div>
+                </div>
+
+                <div class="ewaybill-fields--metallic">
+                  <input
+                    type="text"
+                    id="shipperName"
+                    class="pass-input"
+                    placeholder="Tên doanh nghiệp / người gửi"
+                    value="TechLink Global Trading Co."
+                    aria-label="Doanh nghiệp gửi hàng"
+                  />
+                  <input
+                    type="email"
+                    id="shipperEmail"
+                    class="pass-input"
+                    placeholder="Email nhận báo giá"
+                    value="ops@techlink.vn"
+                    aria-label="Email nhận báo giá"
+                  />
+                </div>
+
+                <!-- Direct Ink Signature Surface on Pass -->
+                <div class="signature-box" id="signatureBox">
+                  <div class="signature-box__header">
+                    <span class="micro-mono">CHỮ KÝ ĐIỆN TỬ</span>
+                    <span class="signature-box__hint" id="signatureHint">Ký trực tiếp bên dưới</span>
+                  </div>
+                  <div class="signature-canvas-wrap">
+                    <canvas id="signatureCanvas" class="signature-canvas" aria-label="Khung ký tên điện tử"></canvas>
+                    <div class="signature-baseline" aria-hidden="true">
+                      <span>×</span>
+                      <span class="signature-baseline__line"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ewaybill-stamp" id="ewaybillStamp" aria-hidden="true">VERIFIED</div>
+              </div>
+            </div>
+
+            <div class="ewaybill-actions">
+              <button type="button" class="hairline-btn" id="clearSignatureBtn">Xóa chữ ký</button>
+              <button type="button" class="hairline-btn hairline-btn--accent" id="submitQuoteBtn">
+                <span>Xác nhận gửi báo giá</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scene 7: Live Port Clocks & Halftone Dot-Matrix VORTEX Wordmark (Video 00:38–00:39) -->
+  <footer class="footer" id="footer" data-theme="dark">
+    <div class="container">
+      <div class="port-clocks" id="portClocks" aria-label="Đồng hồ thời gian thực tại 4 cảng đầu mối">
+        <div class="port-clock-item">
+          <span class="micro-mono">SGN (GMT+7)</span>
+          <div class="port-clock-item__time" data-clock-tz="Asia/Ho_Chi_Minh">--:--:--</div>
+          <span class="micro-mono muted">CÁT LÁI HUB</span>
+        </div>
+        <div class="port-clock-item">
+          <span class="micro-mono">SIN (GMT+8)</span>
+          <div class="port-clock-item__time" data-clock-tz="Asia/Singapore">--:--:--</div>
+          <span class="micro-mono muted">PSA TUAS</span>
+        </div>
+        <div class="port-clock-item">
+          <span class="micro-mono">RTM (GMT+1)</span>
+          <div class="port-clock-item__time" data-clock-tz="Europe/Amsterdam">--:--:--</div>
+          <span class="micro-mono muted">EUROPOORT</span>
+        </div>
+        <div class="port-clock-item">
+          <span class="micro-mono">LAX (GMT-8)</span>
+          <div class="port-clock-item__time" data-clock-tz="America/Los_Angeles">--:--:--</div>
+          <span class="micro-mono muted">SAN PEDRO BAY</span>
+        </div>
+      </div>
+
+      <div class="footer__grid">
+        <div class="footer__col">
+          <div class="brand-lockup footer__brand-lockup">
+            <svg class="vortex-emblem" width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <polygon points="9,3 27,3 33,9 33,27 27,33 9,33 3,27 3,9" stroke="currentColor" stroke-width="1.75" />
+              <path d="M9.5 11.5L18 25.5L26.5 11.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" />
+              <path d="M13.5 11.5L18 19L22.5 11.5" stroke="#FF5A1F" stroke-width="2" stroke-linecap="square" />
+              <circle cx="18" cy="7.5" r="1.5" fill="#FF5A1F" />
+            </svg>
+            <span class="micro-mono footer__col-title">V O R T E X &nbsp;/&nbsp; LOGISTICS</span>
+          </div>
+          <p class="footer__desc">Kiến trúc chuỗi cung ứng đa phương thức chính xác, đồng bộ dữ liệu vận tải và hải quan toàn cầu.</p>
+        </div>
+
+        <div class="footer__col">
+          <span class="micro-mono footer__col-title">ĐIỀU HƯỚNG</span>
+          <ul class="footer__list">
+            <li><a href="#services" data-scroll-to="#services">Dịch vụ cốt lõi</a></li>
+            <li><a href="#journey" data-scroll-to="#journey">Hành trình kiện hàng</a></li>
+            <li><a href="#fleet" data-scroll-to="#fleet">Hạ tầng &amp; Đội tàu</a></li>
+            <li><a href="#quote" data-scroll-to="#quote">Báo giá &amp; E-Waybill</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <span class="micro-mono footer__col-title">MÃ TRA CỨU MẪU</span>
+          <ul class="footer__list">
+            <li><button type="button" class="footer-track-btn" data-sample-id="VTX-884920">VTX-884920 — Ocean</button></li>
+            <li><button type="button" class="footer-track-btn" data-sample-id="VTX-202699">VTX-202699 — Air</button></li>
+            <li><button type="button" class="footer-track-btn" data-sample-id="VTX-104582">VTX-104582 — Multimodal</button></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <span class="micro-mono footer__col-title">LIÊN HỆ</span>
+          <ul class="footer__list">
+            <li>Khu Công Nghệ Cao, TP. Thủ Đức, TP.HCM</li>
+            <li><a href="mailto:ops@vortexlogistics.vn">ops@vortexlogistics.vn</a></li>
+            <li><span class="micro-mono">+84 (28) 3910 8888</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__meta-bar">
+        <span class="micro-mono">© 2026 VORTEX LOGISTICS INTERNATIONAL</span>
+        <span class="micro-mono">ISO 28000 • FIATA • IATA</span>
+      </div>
+    </div>
+
+    <!-- Real Night Container Port Cinema Showcase + Monumental VORTEX Wordmark -->
+    <div class="footer__cinema-wrap" id="footerCinemaWrap">
+      <video
+        id="footerCinemaVideo"
+        class="footer__cinema-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="https://images.unsplash.com/photo-1745147878224-2633491d3c07?auto=format&fit=crop&w=1400&q=80"
+      >
+        <source src="https://assets.mixkit.co/videos/30121/30121-720.mp4" type="video/mp4" />
+      </video>
+      <div class="footer__cinema-scrim" aria-hidden="true"></div>
+      <div class="footer__wordmark" aria-hidden="true">VORTEX</div>
+    </div>
+  </footer>
+
+  <!-- Shipment Tracking Result Drawer -->
+  <div class="tracking-modal" id="trackingModal" role="dialog" aria-modal="true" aria-labelledby="trackingModalTitle" aria-hidden="true">
+    <div class="tracking-modal__backdrop" id="trackingModalBackdrop"></div>
+    <div class="tracking-modal__panel" data-lenis-prevent>
+      <div class="tracking-modal__header">
+        <div>
+          <h2 class="tracking-modal__title" id="trackingModalTitle">VTX-884920</h2>
+        </div>
+        <button type="button" class="tracking-modal__close" id="trackingModalClose" aria-label="Đóng bảng tra cứu">✕</button>
+      </div>
+      <div class="tracking-modal__body" id="trackingModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Official CDNs: Three.js + GSAP 3 + ScrollTrigger + Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+
+  <script defer src="js/network-canvas.js"></script>
+  <script defer src="js/tracking-quote.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
